@@ -65,16 +65,18 @@ services:
       - "8686:8686"
     restart: unless-stopped
 
-  overseerr:
-    image: sctx/overseerr@sha256:6197516c9d7b58ccf113455e32aafb94df5d91995fe50e8c2cae6ba6c7c7b7de
-    container_name: overseerr
+  seerr:
+    image: ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2
+    init: true
+    container_name: seerr
     environment:
-      - PUID=13009
-      - PGID=13000
-      - UMASK=002
+      # Seerr runs as the node user (1000:1000) and recommends against a
+      # non-default UID/GID, so there is no PUID/PGID/UMASK. The config folder
+      # must be owned by 1000:1000: https://docs.seerr.dev/migration-guide/
       - TZ=America/New_York
+      - LOG_LEVEL=info
     volumes:
-      - /ezarr-config/overseerr-config:/app/config
+      - /ezarr-config/seerr-config:/app/config
     ports:
       - "5055:5055"
     restart: unless-stopped

@@ -196,37 +196,22 @@ class ContainerConfig:
             '    restart: unless-stopped\n\n'
         )
 
-    def overseerr(self):
+    def seerr(self):
         return (
-            '  overseerr:\n'
-            '    image: sctx/overseerr@sha256:6197516c9d7b58ccf113455e32aafb94df5d91995fe50e8c2cae6ba6c7c7b7de\n'
-            '    container_name: overseerr\n'
+            '  seerr:\n'
+            '    image: ghcr.io/seerr-team/seerr@sha256:aadee014b40e28cf9aa4928bc9d1183a6eb08f8c44d543cddc9efdcb16549be2\n'
+            '    init: true\n'
+            '    container_name: seerr\n'
             '    environment:\n'
-            '      - PUID=13009\n'
-            '      - PGID=13000\n'
-            '      - UMASK=002\n'
+            '      # Seerr runs as the node user (1000:1000) and recommends against a\n'
+            '      # non-default UID/GID, so there is no PUID/PGID/UMASK. The config folder\n'
+            '      # must be owned by 1000:1000: https://docs.seerr.dev/migration-guide/\n'
             '      - TZ=' + self.timezone + '\n'
+            '      - LOG_LEVEL=info\n'
             '    volumes:\n'
-            '      - ' + self.config_dir + '/overseerr-config:/app/config\n'
+            '      - ' + self.config_dir + '/seerr-config:/app/config\n'
             '    ports:\n'
             '      - "5055:5055"\n'
-            '    restart: unless-stopped\n\n'
-        )
-
-    def jellyseerr(self):
-        return (
-            '  jellyseerr:\n'
-            '    image: fallenbagel/jellyseerr:latest\n'
-            '    container_name: jellyseerr\n'
-            '    environment:\n'
-            '      - PUID=13012\n'
-            '      - PGID=13000\n'
-            '      - UMASK=002\n'
-            '      - TZ=' + self.timezone + '\n'
-            '    volumes:\n'
-            '      - ' + self.config_dir + '/jellyseerr-config:/app/config\n'
-            '    ports:\n'
-            '      - "5056:5055"\n'
             '    restart: unless-stopped\n\n'
         )
 

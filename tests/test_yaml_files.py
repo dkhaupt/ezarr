@@ -18,3 +18,5 @@ def test_docker_compose_is_valid_yaml():
         doc = yaml.safe_load(f)
     assert 'services' in doc
     assert 'readarr' not in doc['services']
+    assert 'overseerr' not in doc['services']
+    assert 'seerr' in doc['services']
