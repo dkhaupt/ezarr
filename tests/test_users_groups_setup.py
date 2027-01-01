@@ -62,3 +62,16 @@ def test_audiobookshelf_uid_is_13013(commands):
 
 def test_readarr_is_gone():
     assert not hasattr(UserGroupSetup, 'readarr')
+
+
+def test_overseerr_and_jellyseerr_are_gone():
+    assert not hasattr(UserGroupSetup, 'overseerr')
+    assert not hasattr(UserGroupSetup, 'jellyseerr')
+
+
+def test_seerr_config_dir_is_owned_by_node_user(commands):
+    setup = UserGroupSetup(media_dir='/media', config_dir='/config')
+    setup.seerr()
+    assert (['sudo', 'mkdir', '-p', '/config/seerr-config'], {'check': True}) in commands
+    assert (['sudo', 'chown', '-R', '1000:1000', '/config/seerr-config'], {'check': True}) in commands
+    assert not [args for args, _ in commands if args[:2] == ['sudo', 'useradd']]

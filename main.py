@@ -73,15 +73,13 @@ take_input('plex', 'ms')
 if services_classed['ms'].__contains__('plex'):
     print('Use Tautulli? [Y/n]', end=" ")
     take_input('tautulli', 'ms')
-    if services_classed['servarr'].__contains__('sonarr') or services_classed['servarr'].__contains__('radarr'):
-        print('Use Overseerr? [Y/n]', end=" ")
-        take_input('overseerr', 'servarr')
 print('Use Jellyfin? [Y/n]', end=" ")
 take_input('jellyfin', 'ms')
-if (services_classed['ms'].__contains__('jellyfin')
+if ((services_classed['ms'].__contains__('plex') or services_classed['ms'].__contains__('jellyfin'))
         and (services_classed['servarr'].__contains__('sonarr') or services_classed['servarr'].__contains__('radarr'))):
-    print('Use Jellyseerr? [Y/n]', end=" ")
-    take_input('jellyseerr', 'servarr')
+    # Seerr is the merged successor of Overseerr and Jellyseerr and works with both media servers.
+    print('Use Seerr? [Y/n]', end=" ")
+    take_input('seerr', 'servarr')
 if len(services_classed['ms']) == 0:
     print('Warning: no media servers selected.')
 

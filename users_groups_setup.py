@@ -59,10 +59,15 @@ class UserGroupSetup:
         self._run(['sudo', 'useradd', 'qbittorrent', '-u', '13007'])
         self._run(['sudo', 'usermod', '-a', '-G', 'mediacenter', 'qbittorrent'])
 
-    def overseerr(self):
-        self._run(['sudo', 'useradd', 'overseerr', '-u', '13009'])
-        self.create_config_dir('overseerr')
-        self._run(['sudo', 'usermod', '-a', '-G', 'mediacenter', 'overseerr'])
+    def seerr(self):
+        # Seerr runs as the node user (1000:1000) inside the container and Seerr
+        # recommends against a non-default UID/GID, so no system user is created.
+        # The config folder must be owned by 1000:1000.
+        # See https://docs.seerr.dev/migration-guide/#config-folder-permissions
+        config_path = self.config_dir + '/seerr-config'
+        self._run(['sudo', 'mkdir', '-p', config_path])
+        self._run(['sudo', 'chown', '-R', '1000:1000', config_path])
+        self._run(['sudo', 'chown', self._owner(), self.config_dir])
 
     def plex(self):
         self._run(['sudo', 'useradd', 'plex', '-u', '13010'])
@@ -73,8 +78,3 @@ class UserGroupSetup:
         self._run(['sudo', 'useradd', 'sabnzbd', '-u', '13011'])
         self.create_config_dir('sabnzbd')
         self._run(['sudo', 'usermod', '-a', '-G', 'mediacenter', 'sabnzbd'])
-
-    def jellyseerr(self):
-        self._run(['sudo', 'useradd', 'jellyseerr', '-u', '13012'])
-        self.create_config_dir('jellyseerr')
-        self._run(['sudo', 'usermod', '-a', '-G', 'mediacenter', 'jellyseerr'])

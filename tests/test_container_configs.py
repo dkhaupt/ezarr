@@ -34,11 +34,10 @@ ALL_SERVICES = [
     'audiobookshelf',
     'prowlarr',
     'qbittorrent',
-    'overseerr',
+    'seerr',
     'plex',
     'tautulli',
     'jellyfin',
-    'jellyseerr',
     'sabnzbd',
 ]
 
@@ -114,3 +113,18 @@ def test_network_mode_format():
             assert 'ports' not in service, name + ' may not combine ports with a service network mode'
             target = mode.split(':', 1)[1]
             assert target in doc['services'], 'unknown network target for ' + name
+
+
+def test_seerr_replaces_overseerr_and_jellyseerr():
+    assert hasattr(ContainerConfig, 'seerr')
+    assert not hasattr(ContainerConfig, 'overseerr')
+    assert not hasattr(ContainerConfig, 'jellyseerr')
+
+
+def test_seerr_runs_as_default_user_with_init():
+    doc = yaml.safe_load(build_compose())
+    service = doc['services']['seerr']
+    assert service['init'] is True
+    for env in service.get('environment', []):
+        key = env.partition('=')[0]
+        assert key not in ('PUID', 'PGID', 'UMASK'), 'seerr must run as the default node user: ' + env
