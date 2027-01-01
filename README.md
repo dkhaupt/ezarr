@@ -10,7 +10,6 @@ crash*. It doesn't necessarily mean it will run well on your system ;) It featur
   already own in order to create a more uniformly formatted collection.
 - [Radarr](https://radarr.video/) is like Sonarr, but for movies.
 - [Lidarr](https://lidarr.audio/) is like Sonarr, but for music.
-- [Readarr](https://readarr.com/) is like Sonarr, but for books.
 - [Mylar3](https://github.com/mylar3/mylar3) is like Sonarr, but for comic books. This one is a bit
   tricky to set up, so do so at your own risk. In order to connect this to your Prowlarr container,
   the process within Prowlarr is the same as for the other containers (add app). You'll have to add
@@ -107,3 +106,18 @@ On top of the above, connecting the containers above would mean setting a passwo
 API key for all of them. This would lead to everyone using Ezarr having the same API key and user/
 password combination. Personally, I'd rather trust users to figure this out on their own rather
 than trusting them to change these passwords and keys.
+
+## Development
+
+The repository ships a pytest suite that validates the generated
+docker-compose file (YAML validity, unique PUIDs, unique host ports, correct
+`network_mode` usage) and the user/group setup script. To run it:
+
+```bash
+./dev-setup.sh                          # creates .venv, installs test deps
+.venv/bin/python -m pytest tests/ -v
+```
+
+`dev-setup.sh` uses [uv](https://github.com/astral-sh/uv) when available and
+falls back to the built-in `python3 -m venv` (on Debian/Ubuntu that fallback
+requires the `python3-venv` package).
