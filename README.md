@@ -106,3 +106,18 @@ On top of the above, connecting the containers above would mean setting a passwo
 API key for all of them. This would lead to everyone using Ezarr having the same API key and user/
 password combination. Personally, I'd rather trust users to figure this out on their own rather
 than trusting them to change these passwords and keys.
+
+## Development
+
+The repository ships a pytest suite that validates the generated
+docker-compose file (YAML validity, unique PUIDs, unique host ports, correct
+`network_mode` usage) and the user/group setup script. To run it:
+
+```bash
+./dev-setup.sh                          # creates .venv, installs test deps
+.venv/bin/python -m pytest tests/ -v
+```
+
+`dev-setup.sh` uses [uv](https://github.com/astral-sh/uv) when available and
+falls back to the built-in `python3 -m venv` (on Debian/Ubuntu that fallback
+requires the `python3-venv` package).
