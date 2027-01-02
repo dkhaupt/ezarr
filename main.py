@@ -130,7 +130,7 @@ compose.write(
 )
 compose.write(
     '  gluetun:\n'
-    '    image: qmcgaw/gluetun@sha256:89e3cbe22e0d6f09a18d3e86269392fd9f7f08e8991040741e577f8f127cdfe4\n'
+    '    image: qmcgaw/gluetun@sha256:663048f4e4d141ed513c218893966a73e63dcce6ea679f6bd633db28e05faa2f\n'
     '    container_name: gluetun\n'
     '    cap_add:\n'
     '      - NET_ADMIN\n'
