@@ -228,7 +228,7 @@ class ContainerConfig:
             '      - HAS_IPV6=false\n'
             '    volumes:\n'
             '      - ' + self.config_dir + '/sabnzbd-config:/config\n'
-            '      - ' + self.usenet_dir + ':/downloads\n'
+            '      - ' + self.usenet_dir + ':/data/usenet\n'
             '    network_mode: "service:gluetun"\n'
             '    restart: unless-stopped\n\n'
         )
